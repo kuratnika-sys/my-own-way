@@ -1,3 +1,7 @@
+# Текущий способ входа — Google
+
+Следуйте [инструкции Google](finish-google-sign-in.md). Ниже сохранена история первоначальной настройки GitHub; основной интерфейс теперь использует Google.
+
 # Finish GitHub sign-in
 
 The website is published at https://kuratnika-sys.github.io/my-own-way/ . Its separate Free Supabase project is `rvwdzzwbjvxybrezeloj` (`my-own-way`). GitHub OAuth requires the account owner's dashboard steps below; connected tools cannot register this OAuth app or change the provider configuration.

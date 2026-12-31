@@ -27,3 +27,5 @@ Next: owner checks the current site, then the separate Supabase project and OAut
 Large country/city counters use the owner’s handwritten digits from Frame 4.png, converted to a digits-only local OpenType font.
 
 Owner artwork: Frame 3.svg paths are used directly for pink underlines and blue stars, moon, sun and clouds surrounding the globe. Decorative overlays ignore pointer events and screen readers. Source preserved in public/artwork/hand-drawn-source.svg.
+
+UI symbols previously represented by Unicode arrows, stars, checkmarks, close signs and map/search symbols now render as inline SVG components. No OS emoji font participates in their rendering. The owner’s decorative artwork is unchanged.

@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import {PGlite} from '@electric-sql/pglite';
 import {pgcrypto} from '@electric-sql/pglite/contrib/pgcrypto';
 
-test('verified GitHub users each receive isolated diaries after multi-user provisioning',{timeout:90000},async()=>{
+test('verified Google and GitHub users receive isolated diaries without erasing existing accounts',{timeout:90000},async()=>{
  const db=new PGlite({extensions:{pgcrypto}});
  const owner='aaaaaaaa-1111-4111-8111-111111111111',other='bbbbbbbb-2222-4222-8222-222222222222';
  try{
@@ -18,10 +18,13 @@ test('verified GitHub users each receive isolated diaries after multi-user provi
   await db.query("insert into auth.identities values($1,'github','verified-owner-identity')",[owner]);
   assert.deepEqual((await db.query('select user_id from public.allowed_owners')).rows,[{user_id:owner}]);
   await db.exec(await fs.readFile(new URL('../supabase/multi-user-github.sql',import.meta.url),'utf8'));
+  await db.exec(await fs.readFile(new URL('../supabase/google-private-diaries.sql',import.meta.url),'utf8'));
   assert.equal((await db.query('select count(*)::int as n from public.allowed_owners')).rows[0].n,2);
   const newcomer='cccccccc-3333-4333-8333-333333333333';
   await db.query('insert into auth.users values($1)',[newcomer]);
-  await db.query("insert into auth.identities values($1,'github','new-user-github-id')",[newcomer]);
+  await db.query("insert into auth.identities values($1,'google','new-user-google-id')",[newcomer]);
+  assert.equal((await db.query('select count(*)::int as n from public.allowed_owners')).rows[0].n,3);
+  await db.query("insert into auth.identities values($1,'google','linked-google-identity')",[owner]);
   assert.equal((await db.query('select count(*)::int as n from public.allowed_owners')).rows[0].n,3);
   await db.exec('set role authenticated');
   await db.query("select set_config('request.jwt.claim.sub',$1,false)",[owner]);
@@ -42,6 +45,11 @@ test('verified GitHub users each receive isolated diaries after multi-user provi
   assert.deepEqual((await db.query('select note from public.memories')).rows,[{note:'Other private story'}]);
   await db.query("select set_config('request.jwt.claim.sub',$1,false)",[owner]);
   assert.deepEqual((await db.query('select note from public.memories')).rows,[{note:'Owner private story'}]);
+  await db.query("select set_config('request.jwt.claim.sub',$1,false)",[newcomer]);
+  assert.equal((await db.query('select app_private.is_owner($1) as allowed',[newcomer])).rows[0].allowed,true);
+  assert.equal((await db.query('select * from public.memories')).rows.length,0);
+  const googleDiary=(await db.query('select public.get_owner_diary() as diary')).rows[0].diary;
+  assert.deepEqual(googleDiary.memories,[]);
   await assert.rejects(()=>db.query("insert into app_private.owner_identity_allowlist values('github','someone-else')"),/permission denied/);
   await assert.rejects(()=>db.query("insert into auth.identities values($1,'github','verified-owner-identity')",[other]),/permission denied/);
   await assert.rejects(()=>db.query('select app_private.authorize_verified_identity()'),/permission denied/);

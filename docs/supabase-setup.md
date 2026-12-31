@@ -65,3 +65,7 @@ Official references read for this implementation: [Supabase changelog](https://s
 GitHub OAuth is enabled and the configured site/redirect URL is https://kuratnika-sys.github.io/my-own-way/ . After schema.sql, apply owner-github-identity.sql, then multi-user-github.sql. The final migration enrolls every verified GitHub identity automatically and backfills existing accounts; it supersedes the original single-account allowlist. All private data and mutations still enforce owner_id = auth.uid(), with per-owner transaction locking. An account cannot read or edit another account’s diary. Only a valid active share capability exposes the diary shared by its owner.
 
 The redirect was verified with an independent cancelled OAuth transaction: Supabase returns to /my-own-way/ on the published origin. Completing a successful sign-in still requires the person’s own GitHub consent.
+
+## Google sign-in update
+
+The primary sign-in provider is now Google. Apply google-private-diaries.sql after the earlier provisioning migrations. It enrolls verified Google identities while preserving existing GitHub accounts and owner_id isolation. Configure the Google web OAuth client and Supabase provider using finish-google-sign-in.md. A provider readiness check prevents navigation to the Supabase error response while Google is disabled. No service role or Google OAuth secret is shipped to the browser.

@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import maplibregl, {type GeoJSONSource,type Map as MapLibreMap,type StyleSpecification} from 'maplibre-gl';
 import type {Feature,FeatureCollection,Geometry,Point} from 'geojson';
@@ -179,7 +180,7 @@ export default function Globe(props:GlobeProps){
   <div className="globe-service-row">
    <div className="globe-legend"><span><i className="globe-country-key"/>Visited country</span><span><i className="globe-city-key"/>Visited city</span></div>
    <span className="globe-drag-hint">Drag to rotate · scroll to zoom</span>
-   <div className="globe-controls"><button type="button" onClick={()=>mapRef.current?.zoomOut({duration:duration()})} aria-label="Zoom out" disabled={!ready}>−</button><button type="button" onClick={()=>mapRef.current?.zoomIn({duration:duration()})} aria-label="Zoom in" disabled={!ready}>+</button><button type="button" className="globe-reset" onClick={reset} disabled={!ready}>Show the world <span aria-hidden="true">↗</span></button></div>
+   <div className="globe-controls"><button type="button" onClick={()=>mapRef.current?.zoomOut({duration:duration()})} aria-label="Zoom out" disabled={!ready}><Icon name="minus"/></button><button type="button" onClick={()=>mapRef.current?.zoomIn({duration:duration()})} aria-label="Zoom in" disabled={!ready}><Icon name="plus"/></button><button type="button" className="globe-reset" onClick={reset} disabled={!ready}>Show the world <span aria-hidden="true"><Icon name="arrow-up-right"/></span></button></div>
   </div>
   <p className="globe-attribution"><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noreferrer">Natural Earth</a> · <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> · City boundaries: <a href="https://www.data.gouv.fr/datasets/contours-administratifs" target="_blank" rel="noreferrer">data.gouv.fr, ODbL (simplified)</a></p>
  </div>;

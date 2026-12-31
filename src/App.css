@@ -59,3 +59,24 @@ a{text-decoration-color:var(--pink);text-underline-offset:4px}
 
 .empty-city-cat{display:block;width:112px;max-width:45%;height:auto;margin:0 auto 18px;user-select:none;pointer-events:none}
 @media(max-width:700px){.empty-city-cat{width:86px;margin-bottom:13px}}
+
+/* SVG UI icons retain their shape and colour on every OS. */
+.ui-icon{display:inline-block;width:1em;height:1em;vertical-align:-.13em;flex-shrink:0;pointer-events:none}
+button>.ui-icon{width:18px;height:18px}
+.icon-button{display:inline-flex;align-items:center;justify-content:center}
+.icon-button>.ui-icon{width:21px;height:21px}
+.result-icon,.visited-check,.place-mark,.memory-star{display:inline-flex;align-items:center;justify-content:center}
+.result-icon .ui-icon{width:21px;height:21px}
+.primary-button .ui-icon{width:18px;height:18px}
+.primary-button>.ui-icon:last-child{margin-left:auto}
+.primary-button>.plus .ui-icon{width:22px;height:22px}
+.share-button>span,.external-arrow{display:inline-flex;align-items:center;justify-content:center}
+.account-avatar .ui-icon,.account-button .ui-icon{width:19px;height:19px}
+.map-back{display:inline-flex;align-items:center;gap:8px}
+.city-status>span,.country-summary{display:flex;align-items:center;gap:6px}
+.login-decoration{display:flex;justify-content:center}
+.login-decoration .ui-icon{width:48px;height:48px}
+.empty-state>span .ui-icon{width:42px;height:42px}
+.search-field>span .ui-icon{width:20px;height:20px}
+.globe-controls button .ui-icon{width:19px;height:19px}
+.globe-controls .globe-reset .ui-icon{width:12px;height:12px}

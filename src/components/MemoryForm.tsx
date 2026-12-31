@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import {useEffect, useRef, useState, type ReactNode} from 'react';
 import type {City, Country, Memory, MemoryInput} from '../types';
 import {copy} from '../content';
@@ -31,7 +32,7 @@ export default function MemoryForm({city,country,memory,onClose,onSave}:{city:Ci
     finally{setBusy(false);}
   }
   return <Modal onClose={close} label={memory?'Edit this dot':copy.formTitle} className="memory-modal"><form onSubmit={submit} noValidate>
-    <div className="modal-top"><span className="eyebrow">{memory?'A moment worth keeping':'A new little story'}</span><button type="button" className="icon-button" onClick={close} disabled={busy} aria-label="Close memory">×</button></div>
+    <div className="modal-top"><span className="eyebrow">{memory?'A moment worth keeping':'A new little story'}</span><button type="button" className="icon-button" onClick={close} disabled={busy} aria-label="Close memory"><Icon name="close"/></button></div>
     <h2 id="memory-form-title">{memory?'Edit this dot':copy.formTitle}</h2>
     <label className="field-label" htmlFor="memory-place">{copy.where}</label>
     <input id="memory-place" className="field-input place-input" readOnly value={`${city.name}, ${country?.name||city.countryId}`} placeholder={copy.wherePlaceholder}/>
@@ -44,7 +45,7 @@ export default function MemoryForm({city,country,memory,onClose,onSave}:{city:Ci
     <label className="field-label" htmlFor="memory-music">{copy.music}<span>Optional</span></label>
     <input id="memory-music" className="field-input" value={fields.music} onChange={e=>field('music',e.target.value)} placeholder={copy.musicPlaceholder} disabled={busy}/>
     {error&&<p className="form-error" role="alert">{error}</p>}
-    <p className="form-help"><span aria-hidden="true">✳</span> One dot. A little piece of your world.</p>
-    <button className="primary-button save-dot" type="submit" disabled={busy}>{busy?'Saving…':copy.save}<span aria-hidden="true">↗</span></button>
+    <p className="form-help"><span aria-hidden="true"><Icon name="star"/></span> One dot. A little piece of your world.</p>
+    <button className="primary-button save-dot" type="submit" disabled={busy}>{busy?'Saving…':copy.save}<span aria-hidden="true"><Icon name="arrow-up-right"/></span></button>
   </form></Modal>;
 }
