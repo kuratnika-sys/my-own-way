@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env.local
+.browser-check/
+server.log
+server-error.log
+.cache/
+screenshots/
+.env
+.env.*.local
+*.log

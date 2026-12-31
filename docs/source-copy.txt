@@ -1,0 +1,109 @@
+Главная
+
+Элемент
+Текст
+Название сайта
+My Own Way
+H1
+My dots on the planet
+Подзаголовок
+Places, people, and little stories. Everything that stayed with me.
+Вкладка глобуса
+Globe
+Вкладка списка
+Places
+Поиск
+Find a country or city
+Кнопка добавления
+Add a dot
+Кнопка «Поделиться»
+Share my way
+Вернуть общий вид глобуса
+Show the world
+
+
+Элемент
+Текст / формат
+Статистика
+5 countries · 6 cities
+Легенда: страна
+Visited country
+Легенда: город
+Visited city
+
+2. Состояние пустой карты
+Заголовок:Every story starts somewhere
+Описание:Every dot is a place I’ve been and a story I can keep.
+CTA:Add my first dot
+
+3. Карточка точки
+Заголовок новой карточки:Another dot on my planet
+
+Поле
+Подпись
+Placeholder
+Поведение
+Город, страна
+Where was I?
+e.g. Lisbon, Portugal
+При открытии через город на карте подставляется выбранное место
+Дата
+When was I there?
+—
+Поле даты
+Люди
+Who was with me?
+Names of the people who were there
+Необязательное текстовое поле, без переключателей
+Заметка
+What do I remember?
+A little story from this place
+Многострочное поле, до 200 символов
+Музыка
+What was playing?
+Song title, artist, or a link
+Текстовое поле, допускающее ссылку на трек
+Под заметкой — счётчик 0 / 200, обновляющийся при вводе.
+Кнопка сохранения: Save this dot
+4. Список сохранённых точек 
+
+
+Элемент
+Текст
+Заголовок
+Places I’ve been
+Подзаголовок
+All my dots and stories in one place.
+Поиск
+Find a place or story
+Сортировка
+Newest first / Oldest first
+Показать точку на карте
+Show on map
+Редактировать
+Edit
+Удалить
+Delete
+Карточка в списке показывает город и страну, а также заполненные данные: дату, людей, заметку и музыку. Пустые поля не выводятся.
+Если поиск ничего не нашёл:
+Заголовок: I haven’t been here yet
+Описание: Try another name or add a new dot.
+Кнопка: Add a dot
+5. Системные сообщения
+Событие
+Текст
+Точка сохранена
+New dot added
+Карточка изменена
+Changes saved
+Ссылка скопирована
+Link copied
+Ошибка сохранения
+Couldn’t save this dot. Try again.
+6. Подтверждение удаления
+Заголовок:Delete this dot?
+Описание:This will remove the dot and its date, people, note, and music.
+Кнопки:Delete dot / Keep it
+
+
+

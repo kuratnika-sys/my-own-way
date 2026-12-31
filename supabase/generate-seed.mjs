@@ -1,0 +1,15 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const directory=path.dirname(fileURLToPath(import.meta.url));
+const data=path.resolve(directory,'../public/data');
+const countries=JSON.parse(await fs.readFile(path.join(data,'countries.json'),'utf8'));
+const cities=JSON.parse(await fs.readFile(path.join(data,'cities.json'),'utf8'));
+const quote=value=>value===null||value===undefined?'null':"'"+String(value).replaceAll("'","''")+"'";
+const coordinate=value=>{if(typeof value!=='number'||!Number.isFinite(value))throw new Error('Invalid coordinate');return String(value);};
+const chunks=(array,n)=>Array.from({length:Math.ceil(array.length/n)},(_,i)=>array.slice(i*n,(i+1)*n));
+let sql='-- Generated reference geography. No accounts or personal diary entries.\n-- Run as project administrator after schema.sql; inspect data sources first.\nbegin;\n';
+for(const batch of chunks(countries,500))sql+='insert into public.countries(id,name,name_ru,iso2,lon,lat) values\n'+batch.map(c=>`(${quote(c.id)},${quote(c.name)},${quote(c.nameRu)},${quote(c.iso2)},${coordinate(c.coords[0])},${coordinate(c.coords[1])})`).join(',\n')+'\non conflict(id) do update set name=excluded.name,name_ru=excluded.name_ru,iso2=excluded.iso2,lon=excluded.lon,lat=excluded.lat;\n';
+const countryIds=new Set(countries.map(c=>c.id));
+for(const batch of chunks(cities.filter(c=>countryIds.has(c.countryId)),500))sql+='insert into public.cities(id,country_id,name,name_ru,region,lon,lat,boundary_key) values\n'+batch.map(c=>`(${quote(c.id)},${quote(c.countryId)},${quote(c.name)},${quote(c.nameRu)},${quote(c.region)},${coordinate(c.coords[0])},${coordinate(c.coords[1])},${quote(c.boundaryKey)})`).join(',\n')+'\non conflict(id) do update set country_id=excluded.country_id,name=excluded.name,name_ru=excluded.name_ru,region=excluded.region,lon=excluded.lon,lat=excluded.lat,boundary_key=excluded.boundary_key;\n';
+sql+='commit;\n';await fs.writeFile(path.join(directory,'seed.sql'),sql,'utf8');console.log(`Generated seed.sql: ${countries.length} countries; ${cities.length} source cities. Review before applying.`);

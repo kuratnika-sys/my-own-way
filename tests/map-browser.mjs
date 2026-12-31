@@ -1,0 +1,31 @@
+import {startBrowser,sleep} from '../scripts/browser-session.mjs';
+import fs from 'node:fs/promises';
+const b=await startBrowser(process.env.ATLAS_URL||'http://127.0.0.1:4318/');
+const checks=[];
+const check=(ok,name)=>{if(!ok)throw Error('FAIL: '+name);checks.push(name);console.log('PASS:',name);};
+const labelPosition=()=>b.run(`(()=>{const e=[...document.querySelectorAll('.globe-city-label')].find(e=>e.textContent==='Lisbon');if(!e)throw Error('Lisbon marker unavailable');const r=e.getBoundingClientRect();return{x:r.left-11,y:r.top+r.height/2};})()`);
+try{
+ await b.wait('document.querySelector(".quick-cities button")',20000);await b.wait('!document.querySelector(".globe-feedback")',20000);await b.click('.globe-reset');await sleep(900);await b.run('scrollTo(0,0)');
+ const before=await labelPosition(),scroll=await b.run('scrollY');
+ await b.send('Input.dispatchMouseEvent',{type:'mouseWheel',x:before.x,y:before.y,deltaX:0,deltaY:-160});await sleep(900);
+ const zoomIn=await labelPosition(),inDrift=Math.hypot(zoomIn.x-before.x,zoomIn.y-before.y);
+ check(inDrift<3,`Wheel zoom keeps place under cursor (${inDrift.toFixed(2)}px)`);
+ await b.send('Input.dispatchMouseEvent',{type:'mouseWheel',x:before.x,y:before.y,deltaX:0,deltaY:160});await sleep(900);
+ const zoomOut=await labelPosition(),outDrift=Math.hypot(zoomOut.x-before.x,zoomOut.y-before.y);
+ check(outDrift<3,`Wheel zoom-out keeps place under cursor (${outDrift.toFixed(2)}px)`);
+ check(await b.run('scrollY')===scroll,'Wheel over map does not scroll page');
+ await b.click('.globe-controls button[aria-label="Zoom in"]');await sleep(850);
+ check(await b.run('[...document.querySelectorAll(".globe-city-label")].every(e=>getComputedStyle(e).display!=="none")'),'Marked city names appear after zooming');
+ const canvas=await b.run('(()=>{const r=document.querySelector(".maplibregl-canvas").getBoundingClientRect();return {x:r.x+r.width*.48,y:r.y+r.height*.55};})()');
+ const hash=await b.run('location.hash');const first=await labelPosition();
+ await b.send('Input.dispatchMouseEvent',{type:'mousePressed',x:canvas.x,y:canvas.y,button:'left',clickCount:1});
+ for(const delta of [20,50,100])await b.send('Input.dispatchMouseEvent',{type:'mouseMoved',x:canvas.x+delta,y:canvas.y+10,button:'left',buttons:1});
+ await b.send('Input.dispatchMouseEvent',{type:'mouseReleased',x:canvas.x+100,y:canvas.y+10,button:'left',clickCount:1});await sleep(500);
+ const second=await labelPosition();check(Math.hypot(second.x-first.x,second.y-first.y)>10,'Mouse drag moves globe');
+ check(await b.run('getSelection().toString()')==='','Rotation does not select city labels');
+ check(await b.run('location.hash')===hash,'Rotation does not open city or country accidentally');
+ check(await b.run('!document.body.textContent.includes("здесь столько историй")&&!document.querySelector("#map-mode")'),'Removed annotations stay removed');
+ check(b.errors.length===0,'No JavaScript exceptions');
+ await b.click('.globe-reset');await sleep(900);await b.run('scrollTo(0,0)');await b.shot('desktop-home.png');
+ await fs.writeFile('docs/map-verification.json',JSON.stringify({date:new Date().toISOString(),checks,inDrift,outDrift,errors:b.errors,result:'passed'},null,2));
+}catch(error){console.log('Errors',b.errors);console.log('Warnings',b.warnings);await b.shot('map-diagnostic.png');throw error;}finally{b.close();}

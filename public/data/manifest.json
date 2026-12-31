@@ -1,0 +1,104 @@
+{
+  "preparedAt": "2026-12-30T13:48:20.217Z",
+  "countries": 252,
+  "cities": 34322,
+  "worldFeatures": 177,
+  "cityBoundaries": [
+    "paris",
+    "nice",
+    "lyon"
+  ],
+  "files": {
+    "countries.json": {
+      "bytes": 26474,
+      "gzipBytes": 8660
+    },
+    "cities.json": {
+      "bytes": 6052367,
+      "gzipBytes": 1250137
+    },
+    "countries.geojson": {
+      "bytes": 439449,
+      "gzipBytes": 147655
+    },
+    "country-outlines.geojson": {
+      "bytes": 439049,
+      "gzipBytes": 147545
+    }
+  },
+  "missingIso": [],
+  "countriesWithoutCenters": [],
+  "specialIds": {
+    "N. Cyprus": {
+      "id": "XNC",
+      "name": "Northern Cyprus",
+      "nameRu": "Северный Кипр",
+      "coords": [
+        33.5,
+        35.25
+      ]
+    },
+    "Somaliland": {
+      "id": "XSL",
+      "name": "Somaliland",
+      "nameRu": "Сомалиленд",
+      "coords": [
+        46.4,
+        9.5
+      ]
+    },
+    "Kosovo": {
+      "id": "000",
+      "name": "Kosovo",
+      "nameRu": "Косово",
+      "iso2": "XK",
+      "coords": [
+        21.16,
+        42.67
+      ]
+    }
+  },
+  "sources": [
+    {
+      "name": "GeoNames cities15000 and countryInfo/admin1",
+      "url": "https://download.geonames.org/export/dump/",
+      "license": "CC BY 4.0; attribution GeoNames"
+    },
+    {
+      "name": "Natural Earth via world-atlas 2.0.2",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "license": "Public domain source data; world-atlas ISC"
+    },
+    {
+      "name": "API Découpage administratif",
+      "url": "https://www.data.gouv.fr/datasets/contours-administratifs",
+      "license": "ODbL 1.0; boundary geometry simplified; originals included"
+    }
+  ],
+  "cityClassification": {
+    "source": "GeoNames feature codes",
+    "matched": 34322,
+    "subdivisions": 2450,
+    "types": {
+      "PPLA": 2420,
+      "PPLC": 241,
+      "PPL": 18369,
+      "PPLX": 2450,
+      "PPLW": 5,
+      "PPLA2": 6883,
+      "PPLA3": 2837,
+      "PPLQ": 9,
+      "PPLA4": 981,
+      "PPLL": 73,
+      "PPLH": 8,
+      "PPLA5": 19,
+      "PPLG": 9,
+      "PPLS": 11,
+      "PPLF": 4,
+      "PPLR": 1,
+      "STLMT": 2
+    },
+    "administrativeDistrictParents": 124,
+    "extraDistricts": 54
+  }
+}

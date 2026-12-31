@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-31T11:05:41.426Z",
+  "checks": [
+    "Wheel zoom keeps place under cursor (0.00px)",
+    "Wheel zoom-out keeps place under cursor (0.00px)",
+    "Wheel over map does not scroll page",
+    "Marked city names appear after zooming",
+    "Mouse drag moves globe",
+    "Rotation does not select city labels",
+    "Rotation does not open city or country accidentally",
+    "Removed annotations stay removed",
+    "No JavaScript exceptions"
+  ],
+  "inDrift": 0,
+  "outDrift": 0,
+  "errors": [],
+  "result": "passed"
+}
